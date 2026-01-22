@@ -1,0 +1,185 @@
+@mixin common() {
+  padding: 0px;
+  margin: 0px;
+}
+.aside-container {
+  width: 19.8%;
+  height: 94vh;
+  border-right: 1px solid #a9abaf63;
+  display: flex;
+  justify-content: center;
+  // position: fixed;
+  ul {
+    @include common();
+    width: 80%;
+    list-style: none;
+    display: flex;
+    padding-inline-start: 0px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: start;
+    margin-top: 15px;
+    li {
+      margin: 0px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      margin-block-start: 0px;
+      margin-block-end: 0px;
+      align-items: center;
+    }
+  }
+}
+
+.aside-container {
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  li {
+    &:hover {
+      background-color: #2a2a2d;
+    }
+  }
+  .aside-link {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #a9abaf;
+    text-decoration: none;
+    padding: 8px 12px 8px 20px; // 👈 space for left indicator
+    position: relative; // 👈 required
+    border-radius: 3px;
+
+    &:hover {
+      background-color: #2a2a2d;
+    }
+  }
+
+  .aside-link.active {
+    background-color: #1c2b42;
+    color: #669df1;
+  }
+
+  /* 🔥 LEFT INDICATOR (LIKE YOUR IMAGE) */
+  .aside-link.active::before {
+    content: "";
+    position: absolute;
+    left: -0px; // 👈 distance from left
+    top: 50%;
+    transform: translateY(-50%);
+    height: 15px; // 👈 short height (key part)
+    width: 3px;
+    background-color: #669df1;
+    border-radius: 999px; 
+  }
+}
+
+
+.aside-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  margin-top: 12px;
+  font-size: 12px;
+  color: #9ca3af;
+  text-transform: uppercase;
+}
+
+.aside-section-icon {
+  font-size: 14px;
+}
+
+.aside-section-title {
+  font-weight: 600;
+}
+
+.aside-sub-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 32px;
+  font-size: 13px;
+  color: #e5e7eb;
+  cursor: pointer;
+
+  &:hover {
+    background: #2f3136;
+  }
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  background: #669df1;
+  border-radius: 50%;
+}
+
+
+.aside-container {
+  width: 240px;
+  background: #111;
+  color: #ccc;
+  padding: 10px 0;
+}
+
+.aside-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.aside-item {
+  position: relative;
+}
+
+.aside-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  color: #cfcfcf;
+  text-decoration: none;
+  font-size: 14px;
+
+  &:hover {
+    background: #1f1f1f;
+  }
+
+  &.active {
+    background: #242424;
+    color: #fff;
+  }
+
+  span {
+    font-size: 18px;
+  }
+}
+
+/* 🔽 SUBMENU (PROJECTS) */
+.aside-submenu {
+  display: none;
+  padding-left: 36px;
+  margin-top: 4px;
+}
+
+/* SHOW ON HOVER (JIRA STYLE) */
+.aside-item:hover > .aside-submenu {
+  display: block;
+}
+
+.aside-sub-item {
+  padding: 6px 10px;
+  font-size: 13px;
+  color: #bdbdbd;
+  cursor: pointer;
+  border-radius: 4px;
+
+  &:hover {
+    background: #2a2a2a;
+    color: #fff;
+  }
+}
